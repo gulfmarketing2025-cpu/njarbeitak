@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نجار بيتك - متخصص في فك وتركيب الأثاث، تجميع أثاث ايكيا، تركيب الأقفال الإلكترونية، وفتح الأبواب المغلقة في جميع أنحاء المملكة العربية السعودية. اتصل الآن 0575460898">
+    <meta name="keywords" content="نجار, نجار الرياض, تركيب اثاث ايكيا, فك وتركيب اثاث, اقفال الكترونية, فتح ابواب, نجار بيتك">
+    <meta name="author" content="نجار بيتك">
+    <meta property="og:title" content="نجار بيتك - خدمات النجارة وفك وتركيب الأثاث">
+    <meta property="og:description" content="متخصص في فك وتركيب الأثاث وتجميع ايكيا وتركيب الأقفال الإلكترونية">
+    <meta property="og:type" content="website">
+    <title>نجار بيتك | خدمات فك وتركيب الأثاث وتجميع ايكيا 0575460898</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #1a2332; --navy-dark: #0f1724; --navy-light: #2c3e50;
+            --white: #ffffff; --light-gray: #f8f9fa; --medium-gray: #e9ecef;
+            --charcoal: #2c3e50; --gold: #d4af37; --gold-light: #f4cf67;
+            --blue-gradient: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+            --blue-gradient-2: linear-gradient(135deg, #2c3e50 0%, #1a2332 100%);
+            --shadow-soft: 0 10px 40px rgba(26, 35, 50, 0.1);
+            --shadow-medium: 0 15px 50px rgba(26, 35, 50, 0.15);
+            --shadow-strong: 0 20px 60px rgba(26, 35, 50, 0.2);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Cairo', sans-serif; background: var(--white); color: var(--charcoal); line-height: 1.7; overflow-x: hidden; }
+        .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--navy); display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s, visibility 0.5s; }
+        .loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-spinner { width: 60px; height: 60px; border: 4px solid rgba(212, 175, 55, 0.2); border-top: 4px solid var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .header { position: fixed; top: 0; right: 0; left: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05); z-index: 1000; transition: all 0.3s ease; }
+        .header.scrolled { background: rgba(255, 255, 255, 0.98); box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1); }
+        .nav-container { max-width: 1280px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6rem; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+        .logo i { color: var(--gold); font-size: 1.8rem; }
+        .nav-menu { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-menu a { color: var(--charcoal); text-decoration: none; font-weight: 600; font-size: 1rem; transition: color 0.3s; position: relative; }
+        .nav-menu a:hover { color: var(--gold); }
+        .nav-menu a::after { content: ''; position: absolute; bottom: -5px; right: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.3s; }
+        .nav-menu a:hover::after { width: 100%; }
+        .cta-btn { background: var(--blue-gradient); color: var(--white); padding: 0.75rem 1.75rem; border-radius: 50px; text-decoration: none; font-weight: 700; transition: all 0.3s; box-shadow: var(--shadow-soft); border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-medium); background: var(--blue-gradient-2); }
+        .cta-btn.gold { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: var(--navy); }
+        .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--navy); cursor: pointer; }
+        .hero { min-height: 100vh; background: linear-gradient(135deg, rgba(26, 35, 50, 0.85) 0%, rgba(44, 62, 80, 0.85) 100%), url('1.jpg') center/cover; display: flex; align-items: center; position: relative; padding: 8rem 2rem 4rem; color: var(--white); overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%); pointer-events: none; }
+        .hero-container { max-width: 1280px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
+        .hero-content { max-width: 800px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.3); padding: 0.5rem 1.25rem; border-radius: 50px; font-size: 0.9rem; color: var(--gold-light); margin-bottom: 1.5rem; backdrop-filter: blur(10px); }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; margin-bottom: 1rem; line-height: 1.2; background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero h3 { font-size: clamp(1.2rem, 2.5vw, 1.75rem); font-weight: 600; margin-bottom: 1.5rem; color: var(--gold-light); }
+        .hero p { font-size: 1.1rem; line-height: 1.9; margin-bottom: 2.5rem; opacity: 0.95; max-width: 700px; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .hero-btn { padding: 1rem 2.25rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.05rem; display: inline-flex; align-items: center; gap: 0.6rem; transition: all 0.3s; border: none; cursor: pointer; }
+        .hero-btn.call { background: var(--gold); color: var(--navy); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4); }
+        .hero-btn.call:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5); }
+        .hero-btn.whatsapp { background: rgba(255, 255, 255, 0.1); color: var(--white); border: 2px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px); }
+        .hero-btn.whatsapp:hover { background: rgba(37, 211, 102, 0.9); border-color: transparent; transform: translateY(-3px); }
+        .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .stat-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.15); padding: 1.5rem; border-radius: 20px; text-align: center; transition: all 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.12); border-color: var(--gold); }
+        .stat-number { font-size: 2.25rem; font-weight: 900; color: var(--gold); display: block; margin-bottom: 0.3rem; }
+        .stat-label { font-size: 0.95rem; opacity: 0.9; }
+        section { padding: 6rem 2rem; }
+        .section-container { max-width: 1280px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-badge { display: inline-block; background: rgba(212, 175, 55, 0.1); color: var(--gold); padding: 0.5rem 1.25rem; border-radius: 50px; font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--navy); margin-bottom: 1rem; position: relative; display: inline-block; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; right: 50%; transform: translateX(50%); width: 80px; height: 4px; background: var(--gold); border-radius: 2px; }
+        .section-subtitle { font-size: 1.1rem; color: var(--navy-light); max-width: 700px; margin: 1.5rem auto 0; opacity: 0.8; }
+        .services { background: var(--light-gray); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .service-card { background: var(--white); padding: 2.5rem 2rem; border-radius: 24px; box-shadow: var(--shadow-soft); transition: all 0.4s; position: relative; overflow: hidden; border: 1px solid transparent; }
+        .service-card::before { content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 4px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.4s; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-strong); border-color: rgba(212, 175, 55, 0.2); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon { width: 70px; height: 70px; background: var(--blue-gradient); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--gold); font-size: 1.75rem; transition: all 0.3s; }
+        .service-card:hover .service-icon { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: var(--navy); transform: rotateY(180deg); }
+        .service-card h3 { font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-bottom: 1rem; }
+        .service-card p { color: var(--navy-light); line-height: 1.8; font-size: 1rem; }
+        .gallery { background: var(--white); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; grid-auto-rows: 250px; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 20px; cursor: pointer; box-shadow: var(--shadow-soft); transition: all 0.4s; }
+        .gallery-item:nth-child(1) { grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .gallery-item:hover { box-shadow: var(--shadow-strong); }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26, 35, 50, 0.9) 0%, transparent 60%); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.4s; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: var(--gold); font-size: 2rem; margin-right: auto; margin-left: auto; margin-bottom: 1rem; }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); z-index: 9999; justify-content: center; align-items: center; padding: 2rem; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90vh; border-radius: 15px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+        .lightbox-close { position: absolute; top: 2rem; left: 2rem; background: var(--gold); color: var(--navy); width: 50px; height: 50px; border-radius: 50%; border: none; font-size: 1.5rem; cursor: pointer; transition: all 0.3s; }
+        .lightbox-close:hover { transform: rotate(90deg); }
+        .why-us { background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
+        .why-us::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%); pointer-events: none; }
+        .why-us .section-title { color: var(--white); }
+        .why-us .section-subtitle { color: rgba(255, 255, 255, 0.8); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; position: relative; z-index: 2; }
+        .feature-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); padding: 2.5rem 2rem; border-radius: 24px; text-align: center; transition: all 0.4s; }
+        .feature-card:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-10px); border-color: var(--gold); }
+        .feature-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--navy); font-size: 2rem; transition: all 0.3s; }
+        .feature-card:hover .feature-icon { transform: scale(1.1) rotate(360deg); }
+        .feature-card h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--white); }
+        .feature-card p { color: rgba(255, 255, 255, 0.8); line-height: 1.8; }
+        .testimonials { background: var(--light-gray); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .testimonial-card { background: var(--white); padding: 2.5rem; border-radius: 24px; box-shadow: var(--shadow-soft); position: relative; transition: all 0.4s; }
+        .testimonial-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-strong); }
+        .testimonial-card::before { content: '"'; position: absolute; top: 1rem; left: 1.5rem; font-size: 6rem; color: var(--gold); opacity: 0.2; font-family: Georgia, serif; line-height: 1; }
+        .testimonial-stars { color: var(--gold); margin-bottom: 1rem; font-size: 1.1rem; }
+        .testimonial-text { color: var(--charcoal); line-height: 1.9; margin-bottom: 1.5rem; font-size: 1.05rem; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--medium-gray); }
+        .author-avatar { width: 55px; height: 55px; background: var(--blue-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; font-weight: 800; }
+        .author-info h4 { color: var(--navy); font-weight: 700; margin-bottom: 0.2rem; }
+        .author-info span { color: var(--navy-light); font-size: 0.9rem; }
+        .faq { background: var(--white); }
+        .faq-container { max-width: 900px; margin: 0 auto; }
+        .faq-item { background: var(--light-gray); border-radius: 16px; margin-bottom: 1rem; overflow: hidden; transition: all 0.3s; border: 1px solid transparent; }
+        .faq-item.active { background: var(--white); box-shadow: var(--shadow-medium); border-color: rgba(212, 175, 55, 0.2); }
+        .faq-question { padding: 1.5rem 2rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--navy); font-size: 1.1rem; }
+        .faq-question i { color: var(--gold); transition: transform 0.3s; font-size: 1.2rem; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; padding: 0 2rem; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 2rem 1.5rem; }
+        .faq-answer p { color: var(--navy-light); line-height: 1.9; }
+        .contact-cta { background: linear-gradient(135deg, rgba(26, 35, 50, 0.95) 0%, rgba(44, 62, 80, 0.95) 100%), url('2.jpg') center/cover fixed; color: var(--white); text-align: center; padding: 6rem 2rem; }
+        .contact-cta-content { max-width: 800px; margin: 0 auto; }
+        .contact-cta h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; margin-bottom: 1.5rem; background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .contact-cta p { font-size: 1.15rem; line-height: 1.9; margin-bottom: 2.5rem; opacity: 0.95; }
+        .contact-phone { display: inline-flex; align-items: center; gap: 1rem; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 2px solid var(--gold); padding: 1.25rem 2.5rem; border-radius: 50px; margin-bottom: 2rem; font-size: 1.75rem; font-weight: 800; color: var(--gold); direction: ltr; }
+        .contact-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .footer { background: var(--navy-dark); color: var(--white); padding: 4rem 2rem 1rem; }
+        .footer-container { max-width: 1280px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand h3 { font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem; color: var(--gold); }
+        .footer-brand p { color: rgba(255, 255, 255, 0.7); line-height: 1.9; margin-bottom: 1.5rem; }
+        .footer-section h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--gold); }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.75rem; }
+        .footer-section ul li a, .footer-section ul li { color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: color 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+        .footer-section ul li a:hover { color: var(--gold); }
+        .footer-contact-item { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; color: rgba(255, 255, 255, 0.8); }
+        .footer-contact-item i { color: var(--gold); font-size: 1.2rem; width: 20px; }
+        .footer-contact-item a { color: inherit; text-decoration: none; direction: ltr; }
+        .footer-bottom { padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; color: rgba(255, 255, 255, 0.6); }
+        .footer-bottom a { color: var(--gold); text-decoration: none; font-weight: 700; }
+        .footer-bottom a:hover { text-decoration: underline; }
+        .floating-btns { position: fixed; bottom: 2rem; left: 2rem; display: flex; flex-direction: column; gap: 1rem; z-index: 999; }
+        .float-btn { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.75rem; text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); transition: all 0.3s; position: relative; }
+        .float-btn.whatsapp { background: #25d366; }
+        .float-btn.call { background: var(--gold); color: var(--navy); }
+        .float-btn:hover { transform: scale(1.1) translateY(-5px); }
+        .float-btn::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: inherit; opacity: 0.5; animation: pulse 2s infinite; z-index: -1; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.5); opacity: 0; } }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @media (max-width: 968px) {
+            .nav-menu { position: fixed; top: 75px; right: -100%; width: 80%; max-width: 350px; height: calc(100vh - 75px); background: var(--white); flex-direction: column; padding: 2rem; box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1); transition: right 0.3s; align-items: flex-start; }
+            .nav-menu.active { right: 0; }
+            .mobile-toggle { display: block; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .gallery-item:nth-child(4) { grid-column: span 1; }
+        }
+        @media (max-width: 640px) {
+            section { padding: 4rem 1.25rem; }
+            .hero { padding: 7rem 1.25rem 3rem; }
+            .hero-buttons { flex-direction: column; }
+            .hero-btn { width: 100%; justify-content: center; }
+            .floating-btns { bottom: 1.25rem; left: 1.25rem; }
+            .float-btn { width: 55px; height: 55px; font-size: 1.5rem; }
+            .contact-phone { font-size: 1.35rem; padding: 1rem 1.75rem; }
+            .nav-container { padding: 1rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader" id="loader"><div class="loader-spinner"></div></div>
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="#" class="logo"><i class="fas fa-hammer"></i> نجار بيتك</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#gallery">معرض الأعمال</a></li>
+                <li><a href="#testimonials">آراء العملاء</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+                <li><a href="tel:0575460898" class="cta-btn gold"><i class="fas fa-phone"></i> اطلب الخدمة الآن</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        </nav>
+    </header>
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-star"></i> الأفضل في المملكة العربية السعودية</div>
+                <h1>نجار بيتك</h1>
+                <h3>متخصص في فك وتركيب الأثاث وتجميع ايكيا وتركيب الأقفال الإلكترونية</h3>
+                <p>نقدم خدمات فك وتركيب الأثاث، تجميع أثاث ايكيا، تركيب الأقفال الإلكترونية، فتح الأبواب المغلقة، وتركيب الأبواب والدواليب والمرايات بأعلى جودة ودقة وسرعة تنفيذ في جميع أنحاء المملكة العربية السعودية.</p>
+                <div class="hero-buttons">
+                    <a href="tel:0575460898" class="hero-btn call"><i class="fas fa-phone"></i> اتصل الآن</a>
+                    <a href="https://wa.me/966575460898" class="hero-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> واتساب</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card"><span class="stat-number counter" data-target="10">0</span><div class="stat-label">سنوات خبرة</div></div>
+                    <div class="stat-card"><span class="stat-number counter" data-target="1500">0</span><div class="stat-label">عميل سعيد</div></div>
+                    <div class="stat-card"><span class="stat-number">⚡</span><div class="stat-label">تنفيذ سريع</div></div>
+                    <div class="stat-card"><span class="stat-number">✓</span><div class="stat-label">ضمان على الجودة</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-badge">خدماتنا المميزة</span>
+                <h2 class="section-title">خدمات نجارة احترافية</h2>
+                <p class="section-subtitle">نقدم مجموعة متكاملة من خدمات النجارة وفك وتركيب الأثاث بأعلى معايير الجودة والاحترافية</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal"><div class="service-icon"><i class="fas fa-couch"></i></div><h3>فك وتركيب الأثاث</h3><p>فك وتركيب جميع أنواع غرف النوم والمجالس والمكاتب وغرف الأطفال باحترافية عالية مع الحفاظ على جميع القطع وضمان إعادة التجميع بنفس الجودة.</p></div>
+                <div class="service-card reveal"><div class="service-icon"><i class="fas fa-boxes-stacked"></i></div><h3>تجميع وتركيب أثاث ايكيا</h3><p>تجميع جميع منتجات IKEA بسرعة ودقة مع ضمان التركيب الصحيح وفقاً للتعليمات الأصلية، مع استخدام الأدوات المناسبة لكل قطعة.</p></div>
+                <div class="service-card reveal"><div class="service-icon"><i class="fas fa-lock"></i></div><h3>تركيب الأقفال الإلكترونية</h3><p>تركيب وبرمجة جميع أنواع الأقفال الذكية والإلكترونية للمنازل والشقق والمكاتب مع شرح كامل لطريقة الاستخدام والضمان.</p></div>
+                <div class="service-card reveal"><div class="service-icon"><i class="fas fa-door-open"></i></div><h3>فتح الأبواب المغلقة</h3><p>فتح جميع أنواع الأبواب المغلقة بدون إتلاف باستخدام أدوات احترافية متخصصة، مع خدمة طوارئ متاحة على مدار الساعة.</p></div>
+                <div class="service-card reveal"><div class="service-icon"><i class="fas fa-door-closed"></i></div><h3>تركيب الأبواب الخشبية</h3><p>تركيب وضبط الأبواب الداخلية والخارجية بجودة عالية وتشطيب احترافي، مع ضمان المحازاة الصحيحة وسلاسة الفتح والإغلاق.</p></div>
+                <div class="service-card reveal"><div class="service-icon"><i class="fas fa-box"></i></div><h3>تركيب الدواليب والخزائن</h3><p>تركيب جميع أنواع الدواليب والخزائن مع ضبط المفصلات والأبواب بشكل مثالي، لضمان الاستخدام الأمثل وطول العمر الافتراضي.</p></div>
+                <div class="service-card reveal"><div class="service-icon"><i class="fas fa-image"></i></div><h3>تركيب المرايات واللوحات</h3><p>تركيب المرايات واللوحات والديكورات الحائطية بدقة وأمان باستخدام مسامير ومثبتات عالية الجودة تتحمل الأوزان المختلفة.</p></div>
+                <div class="service-card reveal"><div class="service-icon"><i class="fas fa-hammer"></i></div><h3>أعمال النجارة المنزلية</h3><p>تنفيذ جميع أعمال النجارة والتركيبات الخشبية وتشطيبات المنازل باحترافية، بما في ذلك الإصلاحات الصغيرة والكبيرة.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="gallery" id="gallery">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-badge">أعمالنا</span>
+                <h2 class="section-title">معرض الأعمال</h2>
+                <p class="section-subtitle">نماذج من أعمالنا المنفذة بأعلى معايير الجودة والاحترافية</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal" onclick="openLightbox('1.jpg')"><img src="1.jpg" alt="عمل تركيب أثاث"><div class="gallery-overlay"><i class="fas fa-search-plus"></i></div></div>
+                <div class="gallery-item reveal" onclick="openLightbox('2.jpg')"><img src="2.jpg" alt="تجميع ايكيا"><div class="gallery-overlay"><i class="fas fa-search-plus"></i></div></div>
+                <div class="gallery-item reveal" onclick="openLightbox('3.jpg')"><img src="3.jpg" alt="تركيب أقفال"><div class="gallery-overlay"><i class="fas fa-search-plus"></i></div></div>
+                <div class="gallery-item reveal" onclick="openLightbox('4.jpg')"><img src="4.jpg" alt="تركيب أبواب"><div class="gallery-overlay"><i class="fas fa-search-plus"></i></div></div>
+                <div class="gallery-item reveal" onclick="openLightbox('5.jpg')"><img src="5.jpg" alt="نجارة منزلية"><div class="gallery-overlay"><i class="fas fa-search-plus"></i></div></div>
+            </div>
+        </div>
+    </section>
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+    <section class="why-us">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-badge">لماذا نحن</span>
+                <h2 class="section-title">لماذا تختار نجار بيتك؟</h2>
+                <p class="section-subtitle">نتميز بالخبرة والاحترافية في تقديم أفضل خدمات النجارة وفك وتركيب الأثاث</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal"><div class="feature-icon"><i class="fas fa-medal"></i></div><h3>خبرة طويلة</h3><p>أكثر من 10 سنوات من الخبرة في مجال النجارة وفك وتركيب الأثاث بمختلف أنواعه</p></div>
+                <div class="feature-card reveal"><div class="feature-icon"><i class="fas fa-tags"></i></div><h3>أسعار مناسبة</h3><p>نقدم أفضل الأسعار التنافسية في السوق مع الحفاظ على أعلى مستويات الجودة</p></div>
+                <div class="feature-card reveal"><div class="feature-icon"><i class="fas fa-bolt"></i></div><h3>سرعة في التنفيذ</h3><p>الالتزام بالمواعيد المحددة وإنجاز العمل بأسرع وقت ممكن دون التأثير على الجودة</p></div>
+                <div class="feature-card reveal"><div class="feature-icon"><i class="fas fa-shield-halved"></i></div><h3>جودة مضمونة</h3><p>ضمان على جميع الأعمال المنفذة مع استخدام أفضل المواد والأدوات المتاحة</p></div>
+                <div class="feature-card reveal"><div class="feature-icon"><i class="fas fa-screwdriver-wrench"></i></div><h3>أدوات حديثة</h3><p>نستخدم أحدث الأدوات والمعدات العالمية لضمان دقة وجودة العمل المنجز</p></div>
+                <div class="feature-card reveal"><div class="feature-icon"><i class="fas fa-map-location-dot"></i></div><h3>خدمة في جميع أنحاء المملكة</h3><p>نغطي جميع مدن ومناطق المملكة العربية السعودية بخدمة متميزة وسريعة</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="testimonials" id="testimonials">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-badge">آراء العملاء</span>
+                <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+                <p class="section-subtitle">نفخر بثقة عملائنا الكرام وتقييماتهم الإيجابية لخدماتنا</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">خدمة ممتازة، تم فك وتركيب الأثاث بسرعة واحترافية. التعامل راقي جداً والنتيجة فاقت توقعاتي. أنصح بالتعامل معهم بشدة.</p>
+                    <div class="testimonial-author"><div class="author-avatar">أ</div><div class="author-info"><h4>أحمد محمد</h4><span>الرياض</span></div></div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">أفضل من تعاملت معه في تركيب أثاث ايكيا، دقة في العمل واحترام للمواعيد. الأسعار معقولة جداً مقارنة بجودة العمل المقدمة.</p>
+                    <div class="testimonial-author"><div class="author-avatar">ف</div><div class="author-info"><h4>فاطمة العتيبي</h4><span>جدة</span></div></div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">تم تركيب القفل الإلكتروني وفتح الباب بدون أي تلف، أنصح بالتعامل معه. شغل نظيف ومرتب والالتزام بالموعد كان ممتازاً.</p>
+                    <div class="testimonial-author"><div class="author-avatar">خ</div><div class="author-info"><h4>خالد الشمري</h4><span>الدمام</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="faq">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-badge">الأسئلة الشائعة</span>
+                <h2 class="section-title">أسئلة متكررة</h2>
+                <p class="section-subtitle">إجابات على أكثر الأسئلة شيوعاً من عملائنا الكرام</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item reveal"><div class="faq-question"><span>ما هي المناطق التي تخدمونها؟</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>نقدم خدماتنا في جميع أنحاء المملكة العربية السعودية، بما في ذلك الرياض، جدة، الدمام، مكة المكرمة، المدينة المنورة، وجميع المدن الرئيسية والأطراف.</p></div></div>
+                <div class="faq-item reveal"><div class="faq-question"><span>هل تقدمون ضمان على الأعمال المنفذة؟</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>نعم، نقدم ضمان شامل على جميع الأعمال المنفذة. في حال وجود أي مشكلة ناتجة عن التركيب، نقوم بمعالجتها مجاناً في أقرب وقت ممكن.</p></div></div>
+                <div class="faq-item reveal"><div class="faq-question"><span>كم تستغرق عملية فك وتركيب الأثاث؟</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>يعتمد الوقت على حجم ونوع الأثاث، لكن عادةً ما يتم فك وتركيب غرفة النوم الكاملة خلال 2-4 ساعات، بينما تستغرق القطع الصغيرة وقتاً أقل.</p></div></div>
+                <div class="faq-item reveal"><div class="faq-question"><span>هل تعملون في أيام العطل والأعياد؟</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>نعم، نحن متاحون طوال أيام الأسبوع بما في ذلك أيام العطل والأعياد، ويمكنكم التواصل معنا في أي وقت للحصول على الخدمة.</p></div></div>
+                <div class="faq-item reveal"><div class="faq-question"><span>ما هي طرق الدفع المتاحة؟</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>نقبل الدفع النقدي، التحويل البنكي، ومدى. كما يمكن الدفع بعد الانتهاء من العمل والتأكد من جودته.</p></div></div>
+                <div class="faq-item reveal"><div class="faq-question"><span>هل يمكنني الحصول على عرض سعر مسبق؟</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>بالتأكيد، يمكنك التواصل معنا عبر الهاتف أو الواتساب وإرسال صور للأثاث أو العمل المطلوب، وسنقدم لك عرض سعر دقيق ومفصل مجاناً.</p></div></div>
+            </div>
+        </div>
+    </section>
+    <section class="contact-cta" id="contact">
+        <div class="contact-cta-content reveal">
+            <span class="section-badge">تواصل معنا</span>
+            <h2>هل تحتاج نجار محترف؟</h2>
+            <p>تواصل مع نجار بيتك الآن للحصول على أفضل خدمات فك وتركيب الأثاث، تجميع أثاث ايكيا، تركيب الأقفال الإلكترونية، وفتح الأبواب المغلقة بسرعة وجودة عالية.</p>
+            <div class="contact-phone"><i class="fas fa-phone-volume"></i> 0575460898</div>
+            <div class="contact-buttons">
+                <a href="tel:0575460898" class="hero-btn call"><i class="fas fa-phone"></i> اتصال الآن</a>
+                <a href="https://wa.me/966575460898" class="hero-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> واتساب</a>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-hammer"></i> نجار بيتك</h3>
+                    <p>شركة متخصصة في تقديم خدمات النجارة وفك وتركيب الأثاث بأعلى معايير الجودة والاحترافية في جميع أنحاء المملكة العربية السعودية. نضمن لك خدمة متميزة ونتائج مبهرة.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> فك وتركيب الأثاث</li>
+                        <li><i class="fas fa-check"></i> تجميع أثاث ايكيا</li>
+                        <li><i class="fas fa-check"></i> تركيب الأقفال الإلكترونية</li>
+                        <li><i class="fas fa-check"></i> فتح الأبواب المغلقة</li>
+                        <li><i class="fas fa-check"></i> أعمال النجارة المنزلية</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="footer-contact-item"><i class="fas fa-phone"></i><a href="tel:0575460898">0575460898</a></div>
+                    <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/966575460898" target="_blank">واتساب</a></div>
+                    <div class="footer-contact-item"><i class="fas fa-location-dot"></i><span>المملكة العربية السعودية</span></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2026 <strong>نجار بيتك</strong> | تصميم وتسويق <a href="https://gulf-marketing.com/" target="_blank">الخليج</a></p>
+            </div>
+        </div>
+    </footer>
+    <div class="floating-btns">
+        <a href="https://wa.me/966575460898" class="float-btn whatsapp" target="_blank" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:0575460898" class="float-btn call" aria-label="اتصال"><i class="fas fa-phone"></i></a>
+    </div>
+    <script>
+        window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 500); });
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+        const counters = document.querySelectorAll('.counter');
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            const updateCount = () => {
+                current += step;
+                if (current < target) {
+                    counter.innerText = '+' + Math.ceil(current);
+                    requestAnimationFrame(updateCount);
+                } else {
+                    counter.innerText = '+' + target;
+                }
+            };
+            updateCount();
+        };
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.classList.contains('stat-card')) {
+                        const counter = entry.target.querySelector('.counter');
+                        if (counter && !counter.classList.contains('counted')) {
+                            counter.classList.add('counted');
+                            animateCounter(counter);
+                        }
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+        revealElements.forEach(el => revealObserver.observe(el));
+        document.querySelectorAll('.stat-card').forEach(card => revealObserver.observe(card));
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
